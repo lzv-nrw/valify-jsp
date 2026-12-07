@@ -2,7 +2,7 @@
 
 # ValiFY Frontend #
 
-## About the valify-jsp ##
+## About ##
 
 The ValiFY Services are WEB-API based services for validating and file migration tasks
 
