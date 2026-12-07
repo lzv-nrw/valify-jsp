@@ -27,7 +27,7 @@ veraPDF is licensed under [GNU General public license GPLv3+](https://docs.verap
 
 ## Prerequisites ##
 
-- Deployment of lzv.services.pdf within the same Servlet Container where you deploy valify-jsp
+- Deployment of valify-api within the same Servlet Container where you deploy valify-jsp
 
 ## Installation ##
 
