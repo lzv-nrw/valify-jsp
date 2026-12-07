@@ -1,10 +1,10 @@
 [![Codacy Badge](https://app.codacy.com/project/badge/Grade/fee8903013d14e1a8fc9b148c180a196)](https://app.codacy.com/gh/lzv-nrw/lzv.services.jsp/dashboard?utm_source=gh&utm_medium=referral&utm_content=&utm_campaign=Badge_grade)
 
-# LZV Services Frontend #
+# ValiFY Frontend #
 
-## About the lzv.services.jsp ##
+## About the valify-jsp ##
 
-The LZV Services are WEB-API based services for validating and file migration tasks
+The ValiFY Services are WEB-API based services for validating and file migration tasks
 
 They currently make use of veraPDF to check if a PDF file is compliant to any PDF/A flavour. 
 Integration of Callas PDF/A-Pilot is on the roadmap as the Callas Tool also provide PDF/A generation.
@@ -21,21 +21,21 @@ API for veraPDF encloses:
 
 ## License ##
 
-lzv.services.jsp is licensed under [GNU Lesser General public License](LICENSE)
+valify-jsp is licensed under [GNU Lesser General public License](LICENSE)
 
 veraPDF is licensed under [GNU General public license GPLv3+](https://docs.verapdf.org/develop/LICENSE.GPL)
 
 ## Prerequisites ##
 
-- Deployment of lzv.services.pdf within the same Servlet Container where you deploy lzv.services.jsp
+- Deployment of lzv.services.pdf within the same Servlet Container where you deploy valify-jsp
 
 ## Installation ##
 
 Server installation (requires running Tomcat 10) 
 
-- Clone Repository with `git clone https://github.com/lzv-nrw/lzv.services.lzv.git`
+- Clone Repository with `git clone https://github.com/lzv-nrw/valify-jsp.git`
 
-- change into local directory `cd lzv.services.jsp`
+- change into local directory `cd valify-jsp`
 
 - run `mvn clean test war:war`
 
