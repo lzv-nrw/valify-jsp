@@ -523,9 +523,10 @@ input[type="file"] {
 	overflow-wrap: anywhere;
 }
 
-input[type="file"]:focus-visible+.selected-filename {
-	outline: 2px solid #192d46;
-	outline-offset: -2px;
+label:has(+input:focus-visible+span) {
+	outline: 3px solid #192d46;
+	outline-offset: 3px;
+	z-index: 1;
 }
 
 .flavour-section {
