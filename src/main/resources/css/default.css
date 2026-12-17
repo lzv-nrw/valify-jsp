@@ -501,6 +501,11 @@ input[type="file"] {
 	margin-left: 10px;
 }
 
+.submit-button:disabled {
+	opacity: 0.5;
+	cursor: wait;
+}
+
 .upload-button:hover, .submit-button:hover {
 	background-color: #192d46;
 	color: #fff;
@@ -550,6 +555,7 @@ td[class="label"] {
 }
 
 td input {
+	width: 300px;
 	font-family: 'Open Sans', sans-serif;
 	font-size: 19px;
 	color: #192d46;
@@ -557,6 +563,10 @@ td input {
 
 td input[readonly] {
 	cursor: not-allowed;
+}
+
+td input::placeholder {
+	font-size: 16px;
 }
 
 table+.submit-button {
@@ -758,4 +768,14 @@ table+.submit-button {
 
 .dropdown:hover>.menu>.menu-trigger i {
 	color: #2ba1d5;
+}
+
+.processing-message[hidden] {
+	display: none;
+}
+
+.processing-message:not([hidden]) {
+	display: block;
+	margin-top: 20px;
+	font-weight: 600;
 }

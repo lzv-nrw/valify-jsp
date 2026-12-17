@@ -5,6 +5,9 @@
 document.addEventListener('DOMContentLoaded', function() {
 	const fileInput = document.getElementById('pdffile');
 	const filename = document.getElementById('selected-filename');
+	const form = document.getElementById('pdf-form');
+	const submitButton = document.getElementById('submit-button');
+	const processingMessage = document.getElementById('processing-message');
 
 	const currentFields = {
 		title: document.querySelector('[name="title_current"]'),
@@ -15,10 +18,20 @@ document.addEventListener('DOMContentLoaded', function() {
 		producer: document.querySelector('[name="producer_current"]')
 	};
 
+	const initialPlaceholder = 'Wird automatisch ermittelt';
+	const loadingText = 'Metadaten werden ausgelesen...';
+
 	fileInput.addEventListener('change', async function() {
 		const file = this.files[0];
 
+		submitButton.disabled = true;
+
 		filename.textContent = file ? file.name : 'keine Datei ausgewählt';
+
+		Object.values(currentFields).forEach(field => {
+			field.value = '';
+			field.placeholder = file ? loadingText : initialPlaceholder;
+		});
 
 		const formData = new FormData();
 		formData.append('file', file);
@@ -49,6 +62,23 @@ document.addEventListener('DOMContentLoaded', function() {
 		} catch (error) {
 			console.error('Fehler beim Auslesen der PDF-Metadaten:', error);
 			alert('Fehler beim Auslesen: ' + error.message);
+		} finally {
+
+			Object.values(currentFields).forEach(field => {
+				field.placeholder = '';
+			});
+			submitButton.disabled = false;
 		}
+	});
+
+	form.addEventListener('submit', function(event) {
+
+		if (!fileInput.files.length) {
+			return;
+		}
+		submitButton.disabled = true;
+		submitButton.textContent = 'Verarbeitung läuft ...';
+		processingMessage.hidden = false;
+
 	});
 });

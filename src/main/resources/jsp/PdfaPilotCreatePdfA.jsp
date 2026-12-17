@@ -1,5 +1,7 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
 	pageEncoding="UTF-8"%>
+<%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
+
 
 <%=de.nrw.hbz.lzv.services.template.HtmlTemplate.getHtmlHead()%>
 
@@ -14,12 +16,12 @@
 	<div class="documentDescription description">
 		Weitergehende Informationen zu den jeweiligen Merkmalen der
 		unterschiedlichen PDF/A-Standards sind auf der <a
-			data-linktype="internal" href="/lzv-jsp/" title="Startseite">Startseite</a> zu
-		finden.
+			data-linktype="internal" href="/lzv-jsp/" title="Startseite">Startseite</a>
+		zu finden.
 	</div>
 </header>
 <div class="pdfapilot-form validation">
-	<form action="/lzv-api/convert/pdfapilot" method="post"
+	<form id="pdf-form" action="/lzv-api/convert/pdfapilot" method="post"
 		enctype="multipart/form-data">
 		<%=de.nrw.hbz.lzv.services.template.HtmlTemplate.getPdfUploadSection()%>
 		<div class="flavour-section">
@@ -37,19 +39,18 @@
 				<option value="3b">3b</option>
 				<option value="auto">Automatisch (erster erfolgreicher)</option>
 			</select>
-			<button type="submit" class="submit-button">abschicken</button>
+			<button type="submit" class="submit-button" id="submit-button">abschicken</button>
+		</div>
+		<div id="processing-message" class="processing-message" hidden>
+			<p>
+				<i class="fa-solid fa-spinner fa-spin"></i>PDF-Datei wird
+				konvertiert. Bitte warten ...
+			</p>
 		</div>
 	</form>
 </div>
 
-<script>
-	const fileInput = document.getElementById('pdffile');
-	const filename = document.getElementById('selected-filename');
-
-	fileInput.addEventListener('change', function() {
-		filename.textContent = this.files.length ? this.files[0].name
-				: 'keine Datei ausgewählt';
-	});
-</script>
+<script
+	src="${fn:escapeXml(pageContext.request.contextPath)}/js/PdfProcessing.js"></script>
 
 <%=de.nrw.hbz.lzv.services.template.HtmlTemplate.getHtmlFoot()%>
