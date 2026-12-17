@@ -1,7 +1,7 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
 	pageEncoding="UTF-8"%>
 
-<%=de.nrw.hbz.lzv.services.template.HtmlTemplate.getHtmlHead()%>
+<%=de.nrw.hbz.lzv.services.template.HtmlTemplate.getHtmlHead("Erklärung zur Barrierefreiheit — ValiFY")%>
 
 <header>
 	<h1 class="documentFirstHeading">Erklärung zur Barrierefreiheit</h1>

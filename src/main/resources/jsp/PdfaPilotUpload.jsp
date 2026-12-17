@@ -2,7 +2,7 @@
 	pageEncoding="UTF-8"%>
 <%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
 
-<%=de.nrw.hbz.lzv.services.template.HtmlTemplate.getHtmlHead()%>
+<%=de.nrw.hbz.lzv.services.template.HtmlTemplate.getHtmlHead("PDF-Analyse und -Validierung (pdfaPilot) — ValiFY")%>
 
 <header>
 	<h1 class="documentFirstHeading">Analyse und Validierung von

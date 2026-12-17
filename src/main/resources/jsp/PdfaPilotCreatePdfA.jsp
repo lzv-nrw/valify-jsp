@@ -3,7 +3,7 @@
 <%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
 
 
-<%=de.nrw.hbz.lzv.services.template.HtmlTemplate.getHtmlHead()%>
+<%=de.nrw.hbz.lzv.services.template.HtmlTemplate.getHtmlHead("PDF/A-Erzeugung (pdfaPilot) — ValiFY")%>
 
 <header>
 	<h1 class="documentFirstHeading">PDF/A-Erzeugung mit pdfaPilot</h1>

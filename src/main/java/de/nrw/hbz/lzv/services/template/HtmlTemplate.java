@@ -21,15 +21,15 @@ public class HtmlTemplate {
 	/**
 	 * @return a HTML-Document Head
 	 */
-	public static String getHtmlHead() {
+	public static String getHtmlHead(String title) {
 		MenuTemplate.initTemplate(MenuTemplate.VERAPDF);
 		StringBuffer headSb = new StringBuffer();
 		headSb.append("<html lang=\"de\">\n" + "<head>\n"
 				+ "<meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\">\n"
 				+ "<link rel=\"stylesheet\" href=\"/lzv-jsp/css/default.css\" />\n"
 				+ "<link rel=\"stylesheet\" href=\"/lzv-jsp/fontawesome/css/all.min.css\">"
-				+ "<link rel=\"icon\" type=\"image/x-icon\" href=\"/lzv-jsp/images/favicon.png\">"
-				+ "<title>LZV.nrw - ValiFY</title>\n" + "</head>\n<body>\n");
+				+ "<link rel=\"icon\" type=\"image/x-icon\" href=\"/lzv-jsp/images/favicon.png\">" + "<title>" + title
+				+ "</title>\n" + "</head>\n<body>\n");
 		headSb.append("<div class=\"head\">");
 
 		headSb.append(getDefaultMenu());

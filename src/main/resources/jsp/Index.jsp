@@ -1,7 +1,7 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
 	pageEncoding="UTF-8"%>
 
-<%=new String(de.nrw.hbz.lzv.services.template.HtmlTemplate.getHtmlHead())%>
+<%=de.nrw.hbz.lzv.services.template.HtmlTemplate.getHtmlHead("ValiFY — Ein Service für PDF-Dateien")%>
 
 <div class="lead-image">
 	<h1>

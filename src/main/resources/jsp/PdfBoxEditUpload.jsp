@@ -3,7 +3,7 @@
 <%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
 
 
-<%=de.nrw.hbz.lzv.services.template.HtmlTemplate.getHtmlHead()%>
+<%=de.nrw.hbz.lzv.services.template.HtmlTemplate.getHtmlHead("PDF-Metadatenänderung (PDFbox) — ValiFY")%>
 
 <header>
 	<h1 class="documentFirstHeading">PDF-Metadatenänderung mit PDFbox</h1>

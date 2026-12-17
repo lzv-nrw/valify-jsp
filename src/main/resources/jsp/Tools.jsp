@@ -2,7 +2,7 @@
 	pageEncoding="UTF-8"%>
 <%@ taglib prefix="fn" uri="jakarta.tags.functions"%>
 
-<%=de.nrw.hbz.lzv.services.template.HtmlTemplate.getHtmlHead()%>
+<%=de.nrw.hbz.lzv.services.template.HtmlTemplate.getHtmlHead("Verwendete Werkzeuge — ValiFY")%>
 
 <header>
 	<h1 class="documentFirstHeading">Verwendete Werkzeuge</h1>
