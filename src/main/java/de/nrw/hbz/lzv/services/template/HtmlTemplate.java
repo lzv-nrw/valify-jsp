@@ -24,12 +24,12 @@ public class HtmlTemplate {
 	public static String getHtmlHead() {
 		MenuTemplate.initTemplate(MenuTemplate.VERAPDF);
 		StringBuffer headSb = new StringBuffer();
-		headSb.append(
-				"<html>\n" + "<head>\n" + "<meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\">\n"
-						+ "<link rel=\"stylesheet\" href=\"/lzv-jsp/css/default.css\" />\n"
-						+ "<link rel=\"stylesheet\" href=\"/lzv-jsp/fontawesome/css/all.min.css\">"
-						+ "<link rel=\"icon\" type=\"image/x-icon\" href=\"/lzv-jsp/images/favicon.png\">"
-						+ "<title>LZV.nrw - ValiFY</title>\n" + "</head>\n<body>\n");
+		headSb.append("<html lang=\"de\">\n" + "<head>\n"
+				+ "<meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\">\n"
+				+ "<link rel=\"stylesheet\" href=\"/lzv-jsp/css/default.css\" />\n"
+				+ "<link rel=\"stylesheet\" href=\"/lzv-jsp/fontawesome/css/all.min.css\">"
+				+ "<link rel=\"icon\" type=\"image/x-icon\" href=\"/lzv-jsp/images/favicon.png\">"
+				+ "<title>LZV.nrw - ValiFY</title>\n" + "</head>\n<body>\n");
 		headSb.append("<div class=\"head\">");
 
 		headSb.append(getDefaultMenu());
@@ -173,8 +173,7 @@ public class HtmlTemplate {
 
 		pdfUploadSection.append("<div class='upload-section'>");
 		pdfUploadSection.append("<label class='upload-label'>PDF:</label>");
-		pdfUploadSection.append(
-				"<label for='pdffile' class='upload-button' title='Test für Screenreader'>Datei auswählen</label>");
+		pdfUploadSection.append("<label for='pdffile' class='upload-button'>Datei auswählen</label>");
 		pdfUploadSection.append(
 				"<input class='file-upload' type='file' id='pdffile' name='file' accept='.pdf,application/pdf' required/>");
 		pdfUploadSection.append("<span id='selected-filename' class='selected-filename'>keine Datei ausgewählt</span>");
