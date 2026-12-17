@@ -323,7 +323,7 @@ img.menu {
 }
 
 #portal-logo:focus {
-	outline: 2px solid #000022;
+	outline: 2px solid #fff;
 	outline-offset: -6px;
 }
 
@@ -357,6 +357,11 @@ img.menu {
 	color: #004665;
 	text-decoration: underline;
 	text-decoration-thickness: 1px;
+}
+
+.main a:focus-visible {
+	outline: 2px solid #192d46;
+	outline-offset: 1px;
 }
 
 li a[data-linktype="external"]::after {
