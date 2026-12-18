@@ -24,19 +24,21 @@ public class HtmlTemplate {
 	public static String getHtmlHead(String title) {
 		MenuTemplate.initTemplate(MenuTemplate.VERAPDF);
 		StringBuffer headSb = new StringBuffer();
+		headSb.append("<!DOCTYPE html>");
 		headSb.append("<html lang=\"de\">\n" + "<head>\n"
 				+ "<meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\">\n"
 				+ "<link rel=\"stylesheet\" href=\"/lzv-jsp/css/default.css\" />\n"
 				+ "<link rel=\"stylesheet\" href=\"/lzv-jsp/fontawesome/css/all.min.css\">"
 				+ "<link rel=\"icon\" type=\"image/x-icon\" href=\"/lzv-jsp/images/favicon.png\">" + "<title>" + title
 				+ "</title>\n" + "</head>\n<body>\n");
-		headSb.append("<div class=\"head\">");
+		headSb.append("<header class=\"head\">");
+		headSb.append("<a class=\"skip-link\" href=\"#main-content\">Zum Hauptinhalt springen</a>");
 
 		headSb.append(getDefaultMenu());
 
 		// headSb.append(getMenuEntry());
 
-		headSb.append("</div></div><div class=\"main\">");
+		headSb.append("</header><main id=\"main-content\" class=\"main\">");
 
 		return headSb.toString();
 	}
@@ -46,7 +48,8 @@ public class HtmlTemplate {
 	 */
 	public static String getHtmlFoot() {
 		StringBuffer footSb = new StringBuffer();
-		footSb.append("</div> <footer id=\"footer-wrapper\">");
+		footSb.append("</main>");
+		footSb.append("<footer id=\"footer-wrapper\">");
 		footSb.append("<div class=\"container\" id=\"footer\">");
 		footSb.append("<div class=\"logos row\">");
 		footSb.append("<div>");
@@ -121,7 +124,7 @@ public class HtmlTemplate {
 		 * ); defMenu.append("</ul></div></div>"); defMenu.append("</div>");
 		 */
 
-		defMenu.append("<div class='navigation'>");
+		defMenu.append("<nav class='navigation' aria-label='Hauptnavigation'>");
 
 		// Edit
 		defMenu.append("<div class='dropdown'>");
@@ -154,11 +157,11 @@ public class HtmlTemplate {
 		defMenu.append("</ul></div></div>");
 		defMenu.append("</div>");
 
-		defMenu.append("</div>");
+		defMenu.append("</nav>");
 
 		// Logo lzv.nrw
 		defMenu.append(
-				"<a id='portal-logo-lzv' title='Landesinitiative Langzeitverfügbarkeit - LZV.nrw' href='https://www.lzv.nrw/' target='_blank'>");
+				"<a id='portal-logo-lzv' title='Landesinitiative Langzeitverfügbarkeit - LZV.nrw' href='https://www.lzv.nrw/' target='_blank' rel='noopener'>");
 		defMenu.append(
 				"<img src='/lzv-jsp/images/lzv-nrw-logo.png' alt='Landesinitiative Langzeitverfügbarkeit - LZV.nrw' title='Landesinitiative Langzeitverfügbarkeit - LZV.nrw'></a>");
 
