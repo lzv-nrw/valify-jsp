@@ -18,8 +18,18 @@ document.addEventListener('DOMContentLoaded', function() {
 		producer: document.querySelector('[name="producer_current"]')
 	};
 
+	const newFields = {
+		title: document.querySelector('[name="title_new"]'),
+		author: document.querySelector('[name="author_new"]'),
+		subject: document.querySelector('[name="subject_new"]'),
+		keywords: document.querySelector('[name="keywords_new"]'),
+		creator: document.querySelector('[name="creator_new"]'),
+		producer: document.querySelector('[name="producer_new"]')
+	};
+
 	const initialPlaceholder = 'Wird automatisch ermittelt';
 	const loadingText = 'Metadaten werden ausgelesen...';
+	const emptyText = 'Kein Wert vorhanden';
 
 	fileInput.addEventListener('change', async function() {
 		const file = this.files[0];
@@ -27,6 +37,10 @@ document.addEventListener('DOMContentLoaded', function() {
 		submitButton.disabled = true;
 
 		filename.textContent = file ? file.name : 'keine Datei ausgewählt';
+
+		Object.values(newFields).forEach(field => {
+			field.value = '';
+		});
 
 		Object.values(currentFields).forEach(field => {
 			field.value = '';
@@ -52,21 +66,22 @@ document.addEventListener('DOMContentLoaded', function() {
 			const result = await response.json();
 			const info = result.pdfInfo || {};
 
-			currentFields.title.value = info.title || '';
-			currentFields.author.value = info.author || '';
-			currentFields.subject.value = info.subject || '';
-			currentFields.keywords.value = info.keywords || '';
-			currentFields.creator.value = info.creator || '';
-			currentFields.producer.value = info.producer || '';
+			Object.keys(currentFields).forEach(key => {
+				const value = info[key];
+
+				if (typeof value === 'string' && value.trim() !== '') {
+					currentFields[key].value = value;
+					currentFields[key].placeholder = '';
+				} else {
+					currentFields[key].value = '';
+					currentFields[key].placeholder = emptyText;
+				}
+			});
 
 		} catch (error) {
 			console.error('Fehler beim Auslesen der PDF-Metadaten:', error);
 			alert('Fehler beim Auslesen: ' + error.message);
 		} finally {
-
-			Object.values(currentFields).forEach(field => {
-				field.placeholder = '';
-			});
 			submitButton.disabled = false;
 		}
 	});
