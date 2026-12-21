@@ -25,12 +25,13 @@ public class HtmlTemplate {
 		MenuTemplate.initTemplate(MenuTemplate.VERAPDF);
 		StringBuffer headSb = new StringBuffer();
 		headSb.append("<!DOCTYPE html>");
-		headSb.append("<html lang='de'>\n" + "<head>\n"
-				+ "<meta http-equiv='Content-Type' content='text/html; charset=UTF-8'>\n"
-				+ "<link rel='stylesheet' href='/lzv-jsp/css/default.css' />\n"
-				+ "<link rel='stylesheet' href='/lzv-jsp/fontawesome/css/all.min.css'>"
-				+ "<link rel='icon' type='image/x-icon' href='/lzv-jsp/images/favicon.png'>" + "<title>" + title
-				+ "</title>\n");
+		headSb.append(
+				"<html lang='de'>\n" + "<head>\n" + "<meta http-equiv='Content-Type' content='text/html; charset=UTF-8'>\n"
+						+ "<meta name='viewport' content='width=device-width, initial-scale=1.0'>\n"
+						+ "<link rel='stylesheet' href='/lzv-jsp/css/default.css' />\n"
+						+ "<link rel='stylesheet' href='/lzv-jsp/fontawesome/css/all.min.css'>"
+						+ "<link rel='icon' type='image/x-icon' href='/lzv-jsp/images/favicon.png'>" + "<title>" + title
+						+ "</title>\n");
 		headSb.append("<script src='/lzv-jsp/js/navigation.js' defer></script>\n");
 		headSb.append("</head>\n<body>\n");
 		headSb.append("<header class='head'>");
@@ -126,14 +127,24 @@ public class HtmlTemplate {
 		 * ); defMenu.append("</ul></div></div>"); defMenu.append("</div>");
 		 */
 
-		defMenu.append("<nav class='navigation' aria-label='Hauptnavigation'>");
+		// Burger menu
+		defMenu.append("<button type='button' class='burger-menu' ");
+		defMenu.append("aria-label='Menü öffnen' ");
+		defMenu.append("aria-expanded='false' ");
+		defMenu.append("aria-controls='main-navigation'>");
+		defMenu.append("<i class='fa-solid fa-bars' aria-hidden='true'></i>");
+		defMenu.append("<span>Menü</span>");
+		defMenu.append("</button>");
+
+		// Main menu
+		defMenu.append("<nav id='main-navigation' class='navigation' aria-label='Hauptnavigation'>");
 
 		// Edit
 		defMenu.append("<div class='dropdown'>");
-		defMenu
-				.append("<div class='menu'><button type='button' class='menu-trigger' aria-expanded='false'>Bearbeiten");
+		defMenu.append(
+				"<div class='menu'><button type='button' class='menu-trigger' aria-expanded='false' aria-controls='submenu-edit'>Bearbeiten");
 		defMenu.append("<i class='fa-solid fa-chevron-down'></i></button>");
-		defMenu.append("<div class='submenu'>" + "<ul>");
+		defMenu.append("<div id='submenu-edit' class='submenu'>" + "<ul>");
 		defMenu.append("<li><a href='/lzv-jsp/pdfbox/editmd'>PDF-Metadatenänderung</a></li>");
 		defMenu.append("<li><a href='/lzv-jsp/pdfapilot/createpdfa'>PDF/A-Erzeugung</a></li>");
 		defMenu.append("</ul></div></div>");
@@ -141,9 +152,10 @@ public class HtmlTemplate {
 
 		// Analysis
 		defMenu.append("<div class='dropdown'>");
-		defMenu.append("<div class='menu'><button type='button' class='menu-trigger' aria-expanded='false'>Analyse");
+		defMenu.append(
+				"<div class='menu'><button type='button' class='menu-trigger' aria-expanded='false' aria-controls='submenu-analysis'>Analyse");
 		defMenu.append("<i class='fa-solid fa-chevron-down'></i></button>");
-		defMenu.append("<div class='submenu'>" + "<ul>");
+		defMenu.append("<div id='submenu-analysis' class='submenu'>" + "<ul>");
 		defMenu.append("<li><a href='/lzv-jsp/pdfbox/upload'>PDF-Analyse (PDFbox)</a></li>");
 		defMenu.append("<li><a href='/lzv-jsp/verapdf/upload'>PDF-Analyse und -Validierung (veraPDF)</a></li>");
 		defMenu.append("<li><a href='/lzv-jsp/pdfapilot/upload'>PDF-Analyse und -Validierung (pdfaPilot)</a></li>");
@@ -153,9 +165,9 @@ public class HtmlTemplate {
 		// More information
 		defMenu.append("<div class='dropdown'>");
 		defMenu.append(
-				"<div class='menu'><button type='button' class='menu-trigger' aria-expanded='false'>weitere Infos");
+				"<div class='menu'><button type='button' class='menu-trigger' aria-expanded='false' aria-controls='submenu-info'>weitere Infos");
 		defMenu.append("<i class='fa-solid fa-chevron-down'></i></button>");
-		defMenu.append("<div class='submenu'>" + "<ul>");
+		defMenu.append("<div id='submenu-info' class='submenu'>" + "<ul>");
 		defMenu.append("<li><a href='/lzv-jsp/tools'>Werkzeuge</a></li>");
 		defMenu.append("<li><a href='/lzv-jsp/lzvnrw'>LZV.nrw</a></li>");
 		defMenu.append("</ul></div></div>");
