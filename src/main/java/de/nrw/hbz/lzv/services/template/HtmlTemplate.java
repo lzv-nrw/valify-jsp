@@ -30,7 +30,9 @@ public class HtmlTemplate {
 				+ "<link rel=\"stylesheet\" href=\"/lzv-jsp/css/default.css\" />\n"
 				+ "<link rel=\"stylesheet\" href=\"/lzv-jsp/fontawesome/css/all.min.css\">"
 				+ "<link rel=\"icon\" type=\"image/x-icon\" href=\"/lzv-jsp/images/favicon.png\">" + "<title>" + title
-				+ "</title>\n" + "</head>\n<body>\n");
+				+ "</title>\n");
+		headSb.append("<script src=\"/lzv-jsp/js/navigation.js\" defer></script>\n");
+		headSb.append("</head>\n<body>\n");
 		headSb.append("<header class=\"head\">");
 		headSb.append("<a class=\"skip-link\" href=\"#main-content\">Zum Hauptinhalt springen</a>");
 
@@ -128,7 +130,8 @@ public class HtmlTemplate {
 
 		// Edit
 		defMenu.append("<div class='dropdown'>");
-		defMenu.append("<div class='menu'><button type=\"button\" class=\"menu-trigger\">Bearbeiten");
+		defMenu
+				.append("<div class='menu'><button type=\"button\" class=\"menu-trigger\" aria-expanded=\"false\">Bearbeiten");
 		defMenu.append("<i class='fa-solid fa-chevron-down'></i></button>");
 		defMenu.append("<div class='submenu'>" + "<ul>");
 		defMenu.append("<li><a href='/lzv-jsp/pdfbox/editmd'>PDF-Metadatenänderung</a></li>");
@@ -138,7 +141,7 @@ public class HtmlTemplate {
 
 		// Analysis
 		defMenu.append("<div class='dropdown'>");
-		defMenu.append("<div class='menu'><button type=\"button\" class=\"menu-trigger\">Analyse");
+		defMenu.append("<div class='menu'><button type=\"button\" class=\"menu-trigger\" aria-expanded=\"false\">Analyse");
 		defMenu.append("<i class='fa-solid fa-chevron-down'></i></button>");
 		defMenu.append("<div class='submenu'>" + "<ul>");
 		defMenu.append("<li><a href='/lzv-jsp/pdfbox/upload'>PDF-Analyse (PDFbox)</a></li>");
@@ -147,9 +150,10 @@ public class HtmlTemplate {
 		defMenu.append("</ul></div></div>");
 		defMenu.append("</div>");
 
-		// More informationen
+		// More information
 		defMenu.append("<div class='dropdown'>");
-		defMenu.append("<div class='menu'><button type=\"button\" class=\"menu-trigger\">weitere Infos");
+		defMenu.append(
+				"<div class='menu'><button type=\"button\" class=\"menu-trigger\" aria-expanded=\"false\">weitere Infos");
 		defMenu.append("<i class='fa-solid fa-chevron-down'></i></button>");
 		defMenu.append("<div class='submenu'>" + "<ul>");
 		defMenu.append("<li><a href='/lzv-jsp/tools'>Werkzeuge</a></li>");

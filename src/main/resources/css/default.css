@@ -216,12 +216,28 @@ div.menu i {
 	margin-left: 1em;
 }
 
-div.submenu {
-	padding-left: 0.5em;
+.dropdown .submenu {
 	display: none;
+	position: absolute;
 	z-index: 10;
+	background-color: #fff;
 	box-shadow: 0 8px 16px 0 rgba(0, 0, 0, 20%);
+	padding-left: 0.5em;
 	padding-right: 1em;
+}
+
+.dropdown.open .submenu {
+	display: block;
+}
+
+.menu-trigger:focus-visible {
+	outline: 2px solid #192d46;
+	outline-offset: 4px;
+	border-radius: 2px;
+}
+
+.dropdown:hover .menu-trigger, .menu-trigger:focus-visible {
+	color: #2ba1d5;
 }
 
 div ul {
@@ -266,6 +282,7 @@ div ul {
 	margin-right: 60px;
 	color: #003057;
 	cursor: pointer;
+	position: relative;
 }
 
 .dropdown:hover {
@@ -274,17 +291,6 @@ div ul {
 
 .dropdown:hover>.menu>i {
 	color: #2ba1d5;
-}
-
-.dropdown:hover div.menu {
-	background-color: #fff;
-}
-
-.dropdown:hover .submenu {
-	background-color: #fff;
-	position: absolute;
-	display: block;
-	z-index: 10;
 }
 
 select[name="flavour"] {
@@ -679,11 +685,6 @@ table+.submit-button {
 	border-top: none;
 }
 
-#footer .site-actions ul li {
-	display: inline-block;
-	padding: 10px 30px;
-}
-
 #footer-wrapper #footer .site-actions .actions-site_actions .portletItem a
 	{
 	position: relative;
@@ -711,7 +712,6 @@ table+.submit-button {
 	text-decoration: underline;
 	color: #FFF;
 	text-decoration-thickness: 2px;
-	color: #FFF;
 }
 
 #footer-wrapper #footer .site-actions .actions-site_actions .portletItem a:hover::before
@@ -772,26 +772,9 @@ table+.submit-button {
 	margin-left: 1em;
 }
 
-.menu-trigger:focus-visible {
-	outline: 2px solid #192d46;
-	outline-offset: 4px;
-	border-radius: 2px;
-}
-
 .submenu a:focus-visible {
 	outline: 2px solid #192d46;
 	outline-offset: 2px;
-}
-
-.dropdown:hover .submenu, .dropdown:focus-within .submenu {
-	background-color: #fff;
-	position: absolute;
-	display: block;
-	z-index: 10;
-}
-
-.dropdown:hover {
-	color: #2ba1d5;
 }
 
 .dropdown:hover>.menu>.menu-trigger i {
