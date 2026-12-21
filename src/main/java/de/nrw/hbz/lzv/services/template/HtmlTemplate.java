@@ -25,22 +25,22 @@ public class HtmlTemplate {
 		MenuTemplate.initTemplate(MenuTemplate.VERAPDF);
 		StringBuffer headSb = new StringBuffer();
 		headSb.append("<!DOCTYPE html>");
-		headSb.append("<html lang=\"de\">\n" + "<head>\n"
-				+ "<meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\">\n"
-				+ "<link rel=\"stylesheet\" href=\"/lzv-jsp/css/default.css\" />\n"
-				+ "<link rel=\"stylesheet\" href=\"/lzv-jsp/fontawesome/css/all.min.css\">"
-				+ "<link rel=\"icon\" type=\"image/x-icon\" href=\"/lzv-jsp/images/favicon.png\">" + "<title>" + title
+		headSb.append("<html lang='de'>\n" + "<head>\n"
+				+ "<meta http-equiv='Content-Type' content='text/html; charset=UTF-8'>\n"
+				+ "<link rel='stylesheet' href='/lzv-jsp/css/default.css' />\n"
+				+ "<link rel='stylesheet' href='/lzv-jsp/fontawesome/css/all.min.css'>"
+				+ "<link rel='icon' type='image/x-icon' href='/lzv-jsp/images/favicon.png'>" + "<title>" + title
 				+ "</title>\n");
-		headSb.append("<script src=\"/lzv-jsp/js/navigation.js\" defer></script>\n");
+		headSb.append("<script src='/lzv-jsp/js/navigation.js' defer></script>\n");
 		headSb.append("</head>\n<body>\n");
-		headSb.append("<header class=\"head\">");
-		headSb.append("<a class=\"skip-link\" href=\"#main-content\">Zum Hauptinhalt springen</a>");
+		headSb.append("<header class='head'>");
+		headSb.append("<a class='skip-link' href='#main-content'>Zum Hauptinhalt springen</a>");
 
 		headSb.append(getDefaultMenu());
 
 		// headSb.append(getMenuEntry());
 
-		headSb.append("</header><main id=\"main-content\" class=\"main\">");
+		headSb.append("</header><main id='main-content' class='main'>");
 
 		return headSb.toString();
 	}
@@ -51,36 +51,36 @@ public class HtmlTemplate {
 	public static String getHtmlFoot() {
 		StringBuffer footSb = new StringBuffer();
 		footSb.append("</main>");
-		footSb.append("<footer id=\"footer-wrapper\">");
-		footSb.append("<div class=\"container\" id=\"footer\">");
-		footSb.append("<div class=\"logos row\">");
+		footSb.append("<footer id='footer-wrapper'>");
+		footSb.append("<div class='container' id='footer'>");
+		footSb.append("<div class='logos row'>");
 		footSb.append("<div>");
 		footSb.append(
-				"<p><a data-linktype=\"external\" data-val=\"https://www.lzv.nrw\" href=\"https://www.lzv.nrw\" rel=\"noopener\" target=\"_blank\" title=\"Landesinitiative Langzeitverfügbarkeit - LZV.nrw\">");
+				"<p><a data-linktype='external' data-val='https://www.lzv.nrw' href='https://www.lzv.nrw' rel='noopener' target='_blank' title='Landesinitiative Langzeitverfügbarkeit - LZV.nrw'>");
 		footSb.append(
-				"<img alt=\"Landesinitiative Langzeitverfügbarkeit - LZV.nrw\" src=\"/lzv-jsp/images/lzv-nrw-logo-claim.png\" title=\"Landesinitiative Langzeitverfügbarkeit - LZV.nrw\"></a></p>");
+				"<img alt='Landesinitiative Langzeitverfügbarkeit - LZV.nrw' src='/lzv-jsp/images/lzv-nrw-logo-claim.png' title='Landesinitiative Langzeitverfügbarkeit - LZV.nrw'></a></p>");
 		footSb.append("</div>");
 		footSb.append("<div>");
 		footSb.append(
-				"<p><a data-linktype=\"external\" data-val=\"https://www.hbz-nrw.de/de\" href=\"https://www.hbz-nrw.de/de\" rel=\"noopener\" target=\"_blank\" title=\"Hochschulbibliothekszentrum des Landes NRW\">");
+				"<p><a data-linktype='external' data-val='https://www.hbz-nrw.de/de' href='https://www.hbz-nrw.de/de' rel='noopener' target='_blank' title='Hochschulbibliothekszentrum des Landes NRW'>");
 		footSb.append(
-				"<img alt=\"Logo hbz\" src=\"/lzv-jsp/images/hbz-logo.png\" title=\"Hochschulbibliothekszentrum des Landes NRW\"></a></p>");
+				"<img alt='Logo hbz' src='/lzv-jsp/images/hbz-logo.png' title='Hochschulbibliothekszentrum des Landes NRW'></a></p>");
 		footSb.append("</div>");
 		footSb.append("</div>");
-		footSb.append("<div class=\"site-actions row\">");
-		footSb.append("<div><ul class=\"actions-site_actions\">");
+		footSb.append("<div class='site-actions row'>");
+		footSb.append("<div><ul class='actions-site_actions'>");
 		footSb.append(
-				"<li class=\"portletItem\"><a href=\"/lzv-jsp/sitemap\" title=\"Übersicht\"> <span>Übersicht</span></a></li>");
+				"<li class='portletItem'><a href='/lzv-jsp/sitemap' title='Übersicht'> <span>Übersicht</span></a></li>");
 		footSb.append(
-				"<li class=\"portletItem\"><a href=\"/lzv-jsp/erklaerung-zur-barrierefreiheit\" title=\"Barrierefreiheit\"> <span>Barrierefreiheit</span></a></li>");
+				"<li class='portletItem'><a href='/lzv-jsp/erklaerung-zur-barrierefreiheit' title='Barrierefreiheit'> <span>Barrierefreiheit</span></a></li>");
 		footSb.append(
-				"<li class=\"portletItem\"><a href=\"https://www.lzv.nrw/ueber-uns/team\" title=\"LZV-Service-Team\"> <span>Kontakt</span></a></li>");
+				"<li class='portletItem'><a href='https://www.lzv.nrw/ueber-uns/team' title='LZV-Service-Team'> <span>Kontakt</span></a></li>");
 		footSb.append(
-				"<li class=\"portletItem\"><a href=\"http://www.hbz-nrw.de/de/impressum\" title=\"Impressum\"> <span>Impressum</span></a></li>");
+				"<li class='portletItem'><a href='http://www.hbz-nrw.de/de/impressum' title='Impressum'> <span>Impressum</span></a></li>");
 		footSb.append(
-				"<li class=\"portletItem\"><a href=\"http://www.hbz-nrw.de/de/datenschutz\" title=\"Datenschutz\"> <span>Datenschutz</span></a></li>");
+				"<li class='portletItem'><a href='http://www.hbz-nrw.de/de/datenschutz' title='Datenschutz'> <span>Datenschutz</span></a></li>");
 		footSb.append(
-				"<li class=\"portletItem\"><a href=\"https://status.hbz-nrw.net/\" title=\"Betriebsstatus\"> <span>Betriebsstatus</span></a></li>");
+				"<li class='portletItem'><a href='https://status.hbz-nrw.net/' title='Betriebsstatus'> <span>Betriebsstatus</span></a></li>");
 		footSb.append("</ul></div></div></div>");
 		footSb.append("</footer>");
 		footSb.append("</body>\n</html>");
@@ -131,7 +131,7 @@ public class HtmlTemplate {
 		// Edit
 		defMenu.append("<div class='dropdown'>");
 		defMenu
-				.append("<div class='menu'><button type=\"button\" class=\"menu-trigger\" aria-expanded=\"false\">Bearbeiten");
+				.append("<div class='menu'><button type='button' class='menu-trigger' aria-expanded='false'>Bearbeiten");
 		defMenu.append("<i class='fa-solid fa-chevron-down'></i></button>");
 		defMenu.append("<div class='submenu'>" + "<ul>");
 		defMenu.append("<li><a href='/lzv-jsp/pdfbox/editmd'>PDF-Metadatenänderung</a></li>");
@@ -141,7 +141,7 @@ public class HtmlTemplate {
 
 		// Analysis
 		defMenu.append("<div class='dropdown'>");
-		defMenu.append("<div class='menu'><button type=\"button\" class=\"menu-trigger\" aria-expanded=\"false\">Analyse");
+		defMenu.append("<div class='menu'><button type='button' class='menu-trigger' aria-expanded='false'>Analyse");
 		defMenu.append("<i class='fa-solid fa-chevron-down'></i></button>");
 		defMenu.append("<div class='submenu'>" + "<ul>");
 		defMenu.append("<li><a href='/lzv-jsp/pdfbox/upload'>PDF-Analyse (PDFbox)</a></li>");
@@ -153,7 +153,7 @@ public class HtmlTemplate {
 		// More information
 		defMenu.append("<div class='dropdown'>");
 		defMenu.append(
-				"<div class='menu'><button type=\"button\" class=\"menu-trigger\" aria-expanded=\"false\">weitere Infos");
+				"<div class='menu'><button type='button' class='menu-trigger' aria-expanded='false'>weitere Infos");
 		defMenu.append("<i class='fa-solid fa-chevron-down'></i></button>");
 		defMenu.append("<div class='submenu'>" + "<ul>");
 		defMenu.append("<li><a href='/lzv-jsp/tools'>Werkzeuge</a></li>");
