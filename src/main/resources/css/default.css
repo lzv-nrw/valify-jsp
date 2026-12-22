@@ -136,6 +136,8 @@ body {
 	background-color: #f3f3f3;
 	margin: 0;
 	line-height: 1.4;
+	hyphens: auto;
+	overflow-wrap: break-word;
 }
 
 header:not(.head) {
@@ -264,6 +266,8 @@ div ul {
 	padding: 0.3em;
 	font-size: 18px;
 	min-width: 13em;
+	hyphens:none;
+	overflow-wrap:normal;
 }
 
 .submenu a {
@@ -343,6 +347,8 @@ img.menu {
 
 .lead-image>h1 {
 	width: 50%;
+	hyphens: none;
+	overflow-wrap: normal;
 }
 
 .lead-image>img {
@@ -441,9 +447,9 @@ ul {
 	color: #2ba1d5;
 	font-size: 14px;
 	font-weight: bold;
-	display: inline-block;
 	width: 1.5em;
 	margin-left: -1.5em;
+	margin-right: 0.9em;
 	vertical-align: 4px;
 }
 
@@ -452,9 +458,9 @@ ul {
 	color: #2ba1d5;
 	font-size: 14px;
 	font-weight: bold;
-	display: inline-block;
 	width: 1.5em;
 	margin-left: -1.5em;
+	margin-right: 0.9em;
 	vertical-align: 4px;
 }
 
@@ -894,7 +900,7 @@ table+.submit-button {
 		min-width: 0;
 		width: 100%;
 		padding: 10px;
-		hypens: auto;
+		hyphens: auto;
 		overflow-wrap: anywhere;
 	}
 	.submenu a {
