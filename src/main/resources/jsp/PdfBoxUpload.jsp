@@ -1,6 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
 	pageEncoding="UTF-8"%>
-<%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
+<%@ taglib prefix="fn" uri="jakarta.tags.functions"%>
 
 <%=de.nrw.hbz.lzv.services.template.HtmlTemplate.getHtmlHead("PDF-Analyse (PDFbox) — ValiFY")%>
 
@@ -14,7 +14,7 @@
 <div class="pdfbox-form version">
 	<form id="pdf-form" action="/lzv-api/validate/pdfbox" method="post"
 		enctype="multipart/form-data">
-		<div style="display: flex;">
+		<div class="pdf-upload-row">
 			<%=de.nrw.hbz.lzv.services.template.HtmlTemplate.getPdfUploadSection()%>
 			<button type="submit" class="submit-button" id="submit-button">abschicken</button>
 		</div>

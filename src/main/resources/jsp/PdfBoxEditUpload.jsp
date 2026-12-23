@@ -17,8 +17,9 @@
 <div class="pdfbox-form version">
 	<form id="pdf-form" action="/lzv-api/editmd/pdfbox" method="post"
 		enctype="multipart/form-data">
-		<%=de.nrw.hbz.lzv.services.template.HtmlTemplate.getPdfUploadSection()%>
-
+		<div class="pdf-upload-row">
+			<%=de.nrw.hbz.lzv.services.template.HtmlTemplate.getPdfUploadSection()%>
+		</div>
 		<div class="metadata-list">
 
 			<fieldset class="metadata-card">

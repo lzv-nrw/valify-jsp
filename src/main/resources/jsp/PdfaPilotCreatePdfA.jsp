@@ -1,6 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
 	pageEncoding="UTF-8"%>
-<%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
+<%@ taglib prefix="fn" uri="jakarta.tags.functions"%>
 
 
 <%=de.nrw.hbz.lzv.services.template.HtmlTemplate.getHtmlHead("PDF/A-Erzeugung (pdfaPilot) — ValiFY")%>
@@ -23,7 +23,9 @@
 <div class="pdfapilot-form validation">
 	<form id="pdf-form" action="/lzv-api/convert/pdfapilot" method="post"
 		enctype="multipart/form-data">
-		<%=de.nrw.hbz.lzv.services.template.HtmlTemplate.getPdfUploadSection()%>
+		<div class="pdf-upload-row">
+			<%=de.nrw.hbz.lzv.services.template.HtmlTemplate.getPdfUploadSection()%>
+		</div>
 		<div class="flavour-section">
 			<label for="flavour">Standard und Konformitätsstufe:</label> <select
 				name="flavour" id="flavour" required>
