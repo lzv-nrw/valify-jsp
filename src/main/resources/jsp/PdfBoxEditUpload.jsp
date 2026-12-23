@@ -8,7 +8,7 @@
 <header>
 	<h1 class="documentFirstHeading">PDF-Metadatenänderung mit PDFbox</h1>
 	<div class="documentDescription description">
-		Die Werte sechs unterschiedlicher Metadaten einer PDF/A-Datei können
+		Die Werte sechs unterschiedlicher Metadaten einer PDF-Datei können
 		hier bearbeitet werden.<br>Sofern das entsprechende Metadatenfeld
 		noch keinen Wert enthält, kann eine Angabe hinzugefügt werden.
 	</div>
