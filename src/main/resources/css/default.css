@@ -860,7 +860,7 @@ label:has(+input:focus-visible+span) {
 }
 
 .burger-menu:hover {
-	background-color: #f3f3f3;
+	background-color: #2ba1d5;
 }
 
 .burger-menu:focus-visible {
@@ -875,12 +875,15 @@ label:has(+input:focus-visible+span) {
 /* responsive navigation */
 @media screen and (max-width: 768px) {
 	header.head {
+		position: static;
 		flex-wrap: wrap;
 		justify-content: space-between;
+		align-items: center;
 		gap: 10px;
 		padding: 10px;
 	}
 	#portal-logo {
+		order: 1;
 		margin-right: auto;
 	}
 	#portal-logo>img {
@@ -888,6 +891,7 @@ label:has(+input:focus-visible+span) {
 		max-width: 100%;
 	}
 	#portal-logo-lzv {
+		order: 2;
 		margin-left: auto;
 	}
 	#portal-logo-lzv>img {
@@ -897,11 +901,13 @@ label:has(+input:focus-visible+span) {
 	}
 	.burger-menu {
 		display: inline-flex;
-		flex: 0 0 auto;
-		order: 0;
+		order: 3;
+		flex: 0 0 100%;
+		justify-content: center;
+		margin: 0 auto;
 	}
 	nav.navigation {
-		order: 3;
+		order: 4;
 		flex-direction: column;
 		align-items: stretch;
 		width: 100%;
@@ -942,6 +948,7 @@ label:has(+input:focus-visible+span) {
 		padding: 10px;
 		hyphens: auto;
 		overflow-wrap: anywhere;
+		border-bottom: 1px solid #ddd;
 	}
 	.submenu a {
 		display: block;
