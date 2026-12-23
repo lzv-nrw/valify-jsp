@@ -1,6 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
 	pageEncoding="UTF-8"%>
-<%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
+<%@ taglib prefix="fn" uri="jakarta.tags.functions"%>
 
 
 <%=de.nrw.hbz.lzv.services.template.HtmlTemplate.getHtmlHead("PDF-Metadatenänderung (PDFbox) — ValiFY")%>
@@ -19,53 +19,99 @@
 		enctype="multipart/form-data">
 		<%=de.nrw.hbz.lzv.services.template.HtmlTemplate.getPdfUploadSection()%>
 
-		<table>
-			<thead>
-				<tr>
-					<th></th>
-					<th>aktueller Wert</th>
-					<th>neuer Wert</th>
-				</tr>
-			</thead>
-			<tbody>
-				<tr>
-					<td class="label">Titel</td>
-					<td><input type="text" name="title_current"
-						placeholder="Wird automatisch ermittelt" readonly></td>
-					<td><input type="text" name="title_new"></td>
-				</tr>
-				<tr>
-					<td class="label">Autor</td>
-					<td><input type="text" name="author_current"
-						placeholder="Wird automatisch ermittelt" readonly></td>
-					<td><input type="text" name="author_new"></td>
-				</tr>
-				<tr>
-					<td class="label">Betreff</td>
-					<td><input type="text" name="subject_current"
-						placeholder="Wird automatisch ermittelt" readonly></td>
-					<td><input type="text" name="subject_new"></td>
-				</tr>
-				<tr>
-					<td class="label">Schlagwörter</td>
-					<td><input type="text" name="keywords_current"
-						placeholder="Wird automatisch ermittelt" readonly></td>
-					<td><input type="text" name="keywords_new"></td>
-				</tr>
-				<tr>
-					<td class="label">PDF erstellt mit</td>
-					<td><input type="text" name="creator_current"
-						placeholder="Wird automatisch ermittelt" readonly></td>
-					<td><input type="text" name="creator_new"></td>
-				</tr>
-				<tr>
-					<td class="label">PDF erzeugt mit</td>
-					<td><input type="text" name="producer_current"
-						placeholder="Wird automatisch ermittelt" readonly></td>
-					<td><input type="text" name="producer_new"></td>
-				</tr>
-			</tbody>
-		</table>
+		<div class="metadata-list">
+
+			<fieldset class="metadata-card">
+				<legend>Titel</legend>
+
+				<div class="metadata-field">
+					<label for="title-current">Aktueller Wert</label> <input
+						type="text" id="title-current" name="title_current"
+						placeholder="Wird automatisch ermittelt" readonly>
+				</div>
+
+				<div class="metadata-field">
+					<label for="title-new">Neuer Wert</label> <input type="text"
+						id="title-new" name="title_new">
+				</div>
+			</fieldset>
+
+			<fieldset class="metadata-card">
+				<legend>Autor</legend>
+
+				<div class="metadata-field">
+					<label for="author-current">Aktueller Wert</label> <input
+						type="text" id="author-current" name="author_current"
+						placeholder="Wird automatisch ermittelt" readonly>
+				</div>
+
+				<div class="metadata-field">
+					<label for="author-new">Neuer Wert</label> <input type="text"
+						id="author-new" name="author_new">
+				</div>
+			</fieldset>
+
+			<fieldset class="metadata-card">
+				<legend>Betreff</legend>
+
+				<div class="metadata-field">
+					<label for="subject-current">Aktueller Wert</label> <input
+						type="text" id="subject-current" name="subject_current"
+						placeholder="Wird automatisch ermittelt" readonly>
+				</div>
+
+				<div class="metadata-field">
+					<label for="subject-new">Neuer Wert</label> <input type="text"
+						id="subject-new" name="subject_new">
+				</div>
+			</fieldset>
+
+			<fieldset class="metadata-card">
+				<legend>Schlagwörter</legend>
+
+				<div class="metadata-field">
+					<label for="keywords-current">Aktueller Wert</label> <input
+						type="text" id="keywords-current" name="keywords_current"
+						placeholder="Wird automatisch ermittelt" readonly>
+				</div>
+
+				<div class="metadata-field">
+					<label for="keywords-new">Neuer Wert</label> <input type="text"
+						id="keywords-new" name="keywords_new">
+				</div>
+			</fieldset>
+
+			<fieldset class="metadata-card">
+				<legend>PDF erstellt mit</legend>
+
+				<div class="metadata-field">
+					<label for="creator-current">Aktueller Wert</label> <input
+						type="text" id="creator-current" name="creator_current"
+						placeholder="Wird automatisch ermittelt" readonly>
+				</div>
+
+				<div class="metadata-field">
+					<label for="creator-new">Neuer Wert</label> <input type="text"
+						id="creator-new" name="creator_new">
+				</div>
+			</fieldset>
+
+			<fieldset class="metadata-card">
+				<legend>PDF erzeugt mit</legend>
+
+				<div class="metadata-field">
+					<label for="producer-current">Aktueller Wert</label> <input
+						type="text" id="producer-current" name="producer_current"
+						placeholder="Wird automatisch ermittelt" readonly>
+				</div>
+
+				<div class="metadata-field">
+					<label for="producer-new">Neuer Wert</label> <input type="text"
+						id="producer-new" name="producer_new">
+				</div>
+			</fieldset>
+
+		</div>
 
 		<button type="submit" class="submit-button" id="submit-button">abschicken</button>
 		<div id="processing-message" class="processing-message" hidden>
